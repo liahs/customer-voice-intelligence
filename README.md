@@ -52,3 +52,7 @@ in this repository. To reproduce, place them in `data/raw/` as:
 `client_customer_voice.xlsx`, `data_dictionary_and_metrics.xlsx`, `analysis_template.xlsx`
 The workbook-filling script (`docs/build_workbook_draft.py`) is kept local.
 `data/raw/sentiment_challenge_set.csv` is original and included.
+
+## License
+
+Code is released under the [MIT License](LICENSE). Course materials (dataset, template, workbook) are not covered and are not included.
