@@ -1,0 +1,26 @@
+{
+  "Negative": [
+    "broken",
+    "poor",
+    "unhelpful",
+    "disappoint",
+    "slow",
+    "confusing"
+  ],
+  "Neutral": [
+    "average",
+    "normal",
+    "acceptable",
+    "okay",
+    "standard",
+    "refund_delay average"
+  ],
+  "Positive": [
+    "helpful",
+    "easy",
+    "fast",
+    "smooth",
+    "excellent",
+    "good"
+  ]
+}

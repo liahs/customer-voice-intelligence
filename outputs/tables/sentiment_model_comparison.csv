@@ -1,0 +1,8 @@
+model,accuracy,macro_f1,weighted_f1,cohen_kappa,cv5_macro_f1_mean,cv5_macro_f1_std
+A. Lexicon baseline,1.0,1.0,1.0,1.0,,
+A2. Lexicon + negation scope,1.0,1.0,1.0,1.0,,
+Majority-class reference,0.5708,0.2423,0.4149,0.0,,
+B. TF-IDF + Naive Bayes,1.0,1.0,1.0,1.0,1.0,0.0
+C. TF-IDF + Logistic Regression,1.0,1.0,1.0,1.0,1.0,0.0
+D. TF-IDF + Linear SVM,1.0,1.0,1.0,1.0,1.0,0.0
+Stress test: LR with opinion word masked,0.5708,0.2423,0.4149,0.0,,

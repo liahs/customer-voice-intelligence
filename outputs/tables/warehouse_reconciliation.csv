@@ -1,0 +1,6 @@
+check,source,warehouse,status
+Fact row count = source rows,2400.0,2400.0,PASS
+Distinct customers,1114.0,1114.0,PASS
+Sum revenue (INR),15124903.57,15124903.57,PASS
+Negative count,577.0,577.0,PASS
+Orphan fact rows (no issue dim),0.0,0.0,PASS

@@ -1,0 +1,4 @@
+Reference_Sentiment,CSAT_Score,Resolution_Time_Hours,Repeat_Purchase_Flag,Customer_Revenue_INR,Order_Count
+Negative,1.612,18.114,0.282,6417.877,6.402
+Neutral,2.978,9.132,0.506,6364.138,6.285
+Positive,4.401,9.07,0.72,6232.725,6.574

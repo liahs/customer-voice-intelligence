@@ -1,0 +1,25 @@
+Test ID,Component,Input / Condition,Expected Result,Actual Result,Pass / Fail
+TC01,Ingestion,All validation checkpoints on raw file,0 FAIL,0 FAIL,PASS
+TC02,Ingestion,Row count raw vs clean,2400 = 2400,2400 = 2400,PASS
+TC03,Cleaning,Feedback_ID unique after cleaning,0 duplicates,0,PASS
+TC04,Cleaning,No nulls in critical fields,0 nulls,0,PASS
+TC05,Features,Resolution_Time_Capped <= P99 and raw column preserved,max capped <= P99; raw max unchanged,26.4 / raw 31.5,PASS
+TC06,Features,Is_Negative equals Reference_Sentiment=='Negative',100% agreement,100%,PASS
+TC07,Warehouse,Fact rows = source rows,2400,2400,PASS
+TC08,Warehouse,Sum of revenue reconciles to source,15124903.57,15124903.57,PASS
+TC09,Warehouse,Referential integrity fact -> dimensions,0 orphan rows,0,PASS
+TC10,Warehouse,Reporting view v_kpi_by_issue reproduces negative count,577,577,PASS
+TC11,NLP preprocessing,'The App Experience experience was NOT good!!',"['app_experience', 'not', 'good']","['app_experience', 'not', 'good']",PASS
+TC12,NLP preprocessing,Deterministic: same input twice,identical output,identical,PASS
+TC13,Sentiment,lexicon('price poor'),Negative,Negative,PASS
+TC14,Sentiment,negation lexicon('not good'),Negative,Negative,PASS
+TC15,Sentiment,LR hold-out macro-F1 beats majority baseline,> 0.2423,1.0,PASS
+TC16,Sentiment,No train/test overlap of Feedback_ID,0 overlap,0,PASS
+TC17,Topics,NMF theme topics align with Issue_Category,NMI >= 0.9,1.0,PASS
+TC18,Topics,Topic shares sum to 100%,1.0,1.0,PASS
+TC19,Mining,Every customer assigned to exactly one segment,1114,1114,PASS
+TC20,Mining,Chosen k=4 silhouette > 0 (non-random structure),> 0,0.1936,PASS
+TC21,Mining,All reported rules have lift > 1 and support >= 50 records,true,"min lift 1.0016, min support n 51",PASS
+TC22,Integrated KPIs,Revenue at risk by topic sums to total,3703115.01,3703115.01,PASS
+TC23,Integrated KPIs,FDR q-values >= raw p-values,true,100%,PASS
+TC24,Decision layer,Scenario reduces negative rate (sanity: direction),scenario < now,0.085 < 0.240,PASS

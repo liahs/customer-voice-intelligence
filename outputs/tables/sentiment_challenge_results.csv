@@ -1,0 +1,23 @@
+text,expected_sentiment,phenomenon,tokens,lexicon_pred,lr_pred,lexicon_neg_pred,lexicon_neg_correct,lexicon_correct,lr_correct
+The delivery was not good at all.,Negative,negation,delivery not good,Positive,Positive,Negative,True,False,False
+Refund was never late and support was helpful.,Positive,negation,refund never late support helpful,Neutral,Negative,Neutral,False,False,False
+Packaging was not bad honestly.,Positive,negation,package not bad honestly,Negative,Positive,Positive,True,False,True
+The app is not easy to use.,Negative,negation,not easy,Positive,Positive,Negative,True,False,False
+Customer support wasn't helpful.,Negative,negation (contraction),customer_support wasn t helpful,Positive,Positive,Negative,True,False,False
+Delivery was fast but the product arrived broken.,Negative,mixed (contrast),delivery fast product arrived broken,Neutral,Negative,Neutral,False,False,True
+Price is high but quality is excellent.,Positive,mixed (contrast),price high quality excellent,Positive,Positive,Positive,True,True,True
+"Great, another refund delay. Just what I needed.",Negative,sarcasm,great refund_delay just needed,Positive,Positive,Positive,False,False,False
+"Oh wonderful, the app crashed again.",Negative,sarcasm,oh wonderful crashed,Positive,Positive,Positive,False,False,False
+Absolutely terrible packaging.,Negative,intensifier,absolutely terrible package,Negative,Positive,Negative,True,True,False
+Superb quality and lightning quick delivery!,Positive,unseen vocabulary,superb quality lightning quick delivery,Positive,Positive,Positive,True,True,True
+The parcel turned up two days after the promised date.,Negative,implicit (no opinion word),parcel turned days promised date,Neutral,Positive,Neutral,False,False,False
+Waited 40 minutes on chat and nobody replied.,Negative,implicit (no opinion word),waited minutes chat replied,Neutral,Positive,Neutral,False,False,False
+Got my money back within a day.,Positive,implicit (no opinion word),got money day,Neutral,Positive,Neutral,False,False,True
+It was fine I guess.,Neutral,unseen vocabulary,fine guess,Neutral,Positive,Neutral,True,True,False
+Item was as described.,Neutral,implicit (no opinion word),item described,Neutral,Positive,Neutral,True,True,False
+Delivery bahut late tha.,Negative,code-mixed Hinglish,delivery bahut late tha,Negative,Negative,Negative,True,True,True
+Product ekdum mast hai.,Positive,code-mixed Hinglish,product ekdum mast hai,Neutral,Positive,Neutral,False,False,True
+Support team was v helpful thx,Positive,informal / abbreviation,support team v helpful thx,Positive,Positive,Positive,True,True,True
+Pricing is okay compared to other sites.,Neutral,in-vocabulary control,price okay compared sites,Neutral,Neutral,Neutral,True,True,True
+The refund delay experience was poor.,Negative,in-vocabulary control,refund_delay poor,Negative,Negative,Negative,True,True,True
+The packaging experience was excellent.,Positive,in-vocabulary control,package excellent,Positive,Positive,Positive,True,True,True

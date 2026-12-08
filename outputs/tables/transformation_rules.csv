@@ -1,0 +1,19 @@
+rule_id,column,rule,rows_affected
+T1,Region,Trim whitespace and Title-Case categorical labels,0
+T1,Channel,Trim whitespace and Title-Case categorical labels,0
+T1,Product_Category,Trim whitespace and Title-Case categorical labels,0
+T1,Issue_Category,Trim whitespace and Title-Case categorical labels,0
+T1,Reference_Sentiment,Trim whitespace and Title-Case categorical labels,0
+T1,Feedback_Source,Trim whitespace and Title-Case categorical labels,0
+T2,Feedback_Text,"Collapse repeated whitespace, trim",0
+T3,Feedback_ID,Drop duplicate Feedback_ID (keep first),0
+T4,CSAT_Score,Impute nulls with median by Issue_Category,0
+T4,Resolution_Time_Hours,Impute nulls with median by Issue_Category,0
+T5,Feedback_Text,Drop rows with empty text (cannot be used for NLP),0
+T6,Resolution_Time_Hours,Winsorise at P99 = 26.4h into Resolution_Time_Capped (raw kept),24
+Q1,Rating/Reference_Sentiment,"Check rating band agrees with label (1-2 Neg, 3 Neu, 4-5 Pos)",0
+Q2,Region,Value differs across rows of same Customer_ID -> treated as feedback-level snapshot,1843
+Q2,Customer_Revenue_INR,Value differs across rows of same Customer_ID -> treated as feedback-level snapshot,2009
+Q2,Order_Count,Value differs across rows of same Customer_ID -> treated as feedback-level snapshot,1942
+F1,derived,"Is_Negative, Sentiment_Score, Low_CSAT_Flag(<=2.5), Revenue_Per_Order, bands",2400
+F2,derived,"Text length, word count, extracted opinion word (template slot)",2400

@@ -1,0 +1,153 @@
+dimension,segment,topic,n,negatives,negative_rate,lift_vs_base,p_value,revenue_at_risk_inr,q_value_fdr,significant_fdr_10pct
+Channel,Marketplace,Customer Support,72,29,0.4028,1.6753,0.0017,196384.22,0.2528,False
+Feedback_Source,Social,Delivery Delay,53,20,0.3774,1.5696,0.0182,109173.39,0.8777,False
+Product_Category,Electronics,Packaging,49,18,0.3673,1.528,0.032,147210.73,0.8777,False
+Feedback_Source,Social,Customer Support,56,20,0.3571,1.4855,0.0334,133178.74,0.8777,False
+Product_Category,Home,Refund Delay,53,19,0.3585,1.4911,0.0361,102865.57,0.8777,False
+Region,Central,Customer Support,61,21,0.3443,1.4319,0.0441,114249.6,0.8777,False
+Product_Category,Fashion,Customer Support,55,19,0.3455,1.4369,0.0519,143234.61,0.8777,False
+Region,East,Customer Support,62,21,0.3387,1.4088,0.052,145959.44,0.8777,False
+Channel,Store,Customer Support,77,25,0.3247,1.3505,0.0585,162691.66,0.8777,False
+Feedback_Source,Email,Pricing,46,16,0.3478,1.4468,0.0667,96727.75,0.8777,False
+Product_Category,Grocery,App Experience,64,21,0.3281,1.3648,0.0708,143891.22,0.8777,False
+Region,South,App Experience,68,22,0.3235,1.3457,0.0751,136201.64,0.8777,False
+Feedback_Source,Chat,Refund Delay,68,22,0.3235,1.3457,0.0751,132078.59,0.8777,False
+Feedback_Source,Social,App Experience,58,19,0.3276,1.3626,0.0839,127466.71,0.9109,False
+Feedback_Source,Email,App Experience,59,19,0.322,1.3395,0.0969,109509.82,0.9541,False
+Feedback_Source,Email,Customer Support,67,21,0.3134,1.3037,0.1067,142631.42,0.9541,False
+Channel,Web,Refund Delay,67,21,0.3134,1.3037,0.1067,144351.36,0.9541,False
+Product_Category,Grocery,Customer Support,58,18,0.3103,1.2909,0.138,106914.19,0.9901,False
+Product_Category,Electronics,Customer Support,66,20,0.303,1.2604,0.148,115613.99,0.9901,False
+Product_Category,Home,Delivery Delay,66,20,0.303,1.2604,0.148,116623.67,0.9901,False
+Feedback_Source,Chat,Product Availability,55,17,0.3091,1.2856,0.1507,93253.55,0.9901,False
+Channel,Store,Packaging,52,16,0.3077,1.2798,0.1647,107658.55,0.9901,False
+Product_Category,Electronics,Delivery Delay,53,16,0.3019,1.2557,0.1859,126501.86,0.9901,False
+Channel,Web,Delivery Delay,65,19,0.2923,1.2158,0.2,131674.38,0.9901,False
+Channel,Store,App Experience,65,19,0.2923,1.2158,0.2,122269.93,0.9901,False
+Feedback_Source,Review,Packaging,58,17,0.2931,1.2191,0.2131,108801.65,0.9901,False
+Region,South,Customer Support,62,18,0.2903,1.2076,0.2173,102702.81,0.9901,False
+Region,East,Pricing,74,21,0.2838,1.1804,0.2273,109372.73,0.9901,False
+Product_Category,Home,Product Availability,78,22,0.2821,1.1732,0.2301,128909.89,0.9901,False
+Region,East,Delivery Delay,63,18,0.2857,1.1884,0.2398,81046.58,0.9901,False
+Channel,Store,Product Quality,71,20,0.2817,1.1717,0.2458,114620.07,0.9901,False
+Product_Category,Electronics,Product Quality,75,21,0.28,1.1646,0.2483,137484.99,0.9901,False
+Feedback_Source,Chat,App Experience,56,16,0.2857,1.1884,0.257,120307.15,0.9901,False
+Feedback_Source,Email,Packaging,60,17,0.2833,1.1785,0.2603,132396.21,0.9901,False
+Channel,App,Product Availability,84,23,0.2738,1.1389,0.2734,127449.27,0.9901,False
+Feedback_Source,Review,Product Availability,65,18,0.2769,1.1518,0.2874,105144.18,0.9901,False
+Region,South,Refund Delay,65,18,0.2769,1.1518,0.2874,102255.04,0.9901,False
+Channel,Web,App Experience,85,23,0.2706,1.1255,0.2947,143323.26,0.9901,False
+Region,East,Packaging,42,12,0.2857,1.1884,0.2984,72652.38,0.9901,False
+Product_Category,Fashion,Packaging,46,13,0.2826,1.1755,0.3018,77039.6,0.9901,False
+Product_Category,Beauty,Packaging,58,16,0.2759,1.1474,0.3092,85780.87,0.9901,False
+Feedback_Source,Survey,Customer Support,66,18,0.2727,1.1344,0.3123,104336.16,0.9901,False
+Product_Category,Grocery,Product Quality,59,16,0.2712,1.128,0.3363,98511.55,0.9901,False
+Region,South,Product Quality,59,16,0.2712,1.128,0.3363,94849.07,0.9901,False
+Region,Central,Refund Delay,59,16,0.2712,1.128,0.3363,89764.77,0.9901,False
+Product_Category,Grocery,Pricing,75,20,0.2667,1.1092,0.3386,123730.17,0.9901,False
+Channel,Marketplace,Delivery Delay,87,23,0.2644,1.0996,0.339,143631.07,0.9901,False
+Channel,Store,Pricing,80,21,0.2625,1.0919,0.3627,142869.49,0.9901,False
+Channel,Marketplace,App Experience,72,19,0.2639,1.0976,0.3635,136291.86,0.9901,False
+Product_Category,Electronics,App Experience,52,14,0.2692,1.1199,0.3636,92053.53,0.9901,False
+Feedback_Source,Chat,Customer Support,56,15,0.2679,1.1141,0.3639,104270.52,0.9901,False
+Feedback_Source,Survey,Refund Delay,56,15,0.2679,1.1141,0.3639,78634.28,0.9901,False
+Product_Category,Home,App Experience,64,17,0.2656,1.1049,0.3639,125002.17,0.9901,False
+Product_Category,Beauty,Customer Support,60,16,0.2667,1.1092,0.364,107710.74,0.9901,False
+Region,Central,Delivery Delay,61,16,0.2623,1.091,0.392,109706.94,0.9901,False
+Feedback_Source,Review,Product Quality,53,14,0.2642,1.0987,0.3937,104666.62,0.9901,False
+Product_Category,Beauty,Refund Delay,70,18,0.2571,1.0696,0.4165,131364.29,0.9901,False
+Region,West,App Experience,50,13,0.26,1.0815,0.426,72033.7,0.9901,False
+Feedback_Source,Review,Delivery Delay,59,15,0.2542,1.0575,0.4513,104244.36,0.9901,False
+Region,Central,Pricing,55,14,0.2545,1.0588,0.4544,98456.55,0.9901,False
+Feedback_Source,Review,Pricing,55,14,0.2545,1.0588,0.4544,84517.16,0.9901,False
+Region,Central,Packaging,51,13,0.2549,1.0603,0.4576,93831.09,0.9901,False
+Feedback_Source,Survey,Delivery Delay,47,12,0.2553,1.062,0.461,78033.11,0.9901,False
+Region,North,App Experience,72,18,0.25,1.0399,0.4696,125950.3,0.9901,False
+Region,East,App Experience,64,16,0.25,1.0399,0.4766,140455.48,0.9901,False
+Feedback_Source,Social,Pricing,60,15,0.25,1.0399,0.4805,121966.46,0.9901,False
+Region,Central,Product Availability,69,17,0.2464,1.0248,0.5002,87402.96,0.9901,False
+Channel,App,Packaging,65,16,0.2462,1.0239,0.5046,101493.0,0.9901,False
+Region,South,Product Availability,61,15,0.2459,1.0228,0.5093,91145.17,0.9901,False
+Channel,Store,Refund Delay,78,19,0.2436,1.0132,0.5175,108036.04,0.9901,False
+Channel,App,Customer Support,78,19,0.2436,1.0132,0.5175,128970.45,0.9901,False
+Region,North,Refund Delay,49,12,0.2449,1.0186,0.5257,56126.41,0.9901,False
+Product_Category,Fashion,Delivery Delay,62,15,0.2419,1.0063,0.5377,83893.27,0.9901,False
+Feedback_Source,Email,Product Quality,54,13,0.2407,1.0013,0.5502,45503.59,0.9901,False
+Region,West,Packaging,67,16,0.2388,0.9933,0.5593,124452.48,0.9901,False
+Product_Category,Home,Pricing,63,15,0.2381,0.9903,0.5657,93944.09,0.9901,False
+Region,North,Product Quality,59,14,0.2373,0.987,0.5725,101972.75,0.9901,False
+Channel,App,Product Quality,72,17,0.2361,0.9821,0.5793,126039.85,0.9901,False
+Region,North,Customer Support,55,13,0.2364,0.9831,0.5798,91518.56,0.9901,False
+Region,West,Delivery Delay,51,12,0.2353,0.9787,0.5878,78758.1,0.9901,False
+Product_Category,Fashion,Refund Delay,64,15,0.2344,0.9749,0.5929,81067.77,0.9901,False
+Region,North,Packaging,47,11,0.234,0.9735,0.5966,86292.54,0.9901,False
+Region,Central,Product Quality,43,10,0.2326,0.9673,0.6063,63086.79,0.9901,False
+Channel,App,Delivery Delay,69,16,0.2319,0.9645,0.6118,110622.5,0.9901,False
+Product_Category,Electronics,Product Availability,48,11,0.2292,0.9532,0.6272,80553.35,0.9901,False
+Region,West,Refund Delay,61,14,0.2295,0.9546,0.6276,94949.03,0.9901,False
+Product_Category,Fashion,App Experience,57,13,0.2281,0.9486,0.6365,79800.18,0.9901,False
+Feedback_Source,Chat,Packaging,66,15,0.2273,0.9453,0.645,101421.76,0.9901,False
+Feedback_Source,Survey,Product Quality,62,14,0.2258,0.9392,0.6538,94374.85,0.9901,False
+Region,South,Pricing,71,16,0.2254,0.9373,0.6612,113334.65,0.9901,False
+Feedback_Source,Email,Product Availability,67,15,0.2239,0.9312,0.6698,87850.18,0.9901,False
+Feedback_Source,Survey,Pricing,76,17,0.2237,0.9304,0.6761,103638.4,0.9901,False
+Channel,App,App Experience,76,17,0.2237,0.9304,0.6761,140098.01,0.9901,False
+Channel,Marketplace,Refund Delay,85,19,0.2235,0.9298,0.6822,99318.77,0.9901,False
+Feedback_Source,Review,Refund Delay,50,11,0.22,0.9151,0.6846,79483.56,0.9901,False
+Region,South,Delivery Delay,59,13,0.2203,0.9165,0.6889,114009.44,0.9901,False
+Channel,Marketplace,Packaging,77,17,0.2208,0.9183,0.6983,117321.54,0.9901,False
+Feedback_Source,Review,Customer Support,55,12,0.2182,0.9075,0.6996,67805.54,0.9901,False
+Feedback_Source,Survey,App Experience,64,14,0.2188,0.9099,0.7031,101570.11,0.9901,False
+Feedback_Source,Social,Packaging,42,9,0.2143,0.8913,0.7104,55345.72,0.9901,False
+Region,West,Customer Support,60,13,0.2167,0.9012,0.7134,97791.97,0.9901,False
+Region,East,Product Availability,69,15,0.2174,0.9042,0.7162,95548.01,0.9901,False
+Product_Category,Fashion,Pricing,65,14,0.2154,0.8959,0.7261,89676.34,0.9901,False
+Feedback_Source,Social,Refund Delay,65,14,0.2154,0.8959,0.7261,74469.93,0.9901,False
+Product_Category,Beauty,App Experience,61,13,0.2131,0.8864,0.7366,101235.96,0.9901,False
+Product_Category,Home,Customer Support,61,13,0.2131,0.8864,0.7366,78748.85,0.9901,False
+Product_Category,Fashion,Product Quality,61,13,0.2131,0.8864,0.7366,67280.77,0.9901,False
+Channel,App,Pricing,71,15,0.2113,0.8788,0.7584,82015.71,0.9901,False
+Region,North,Delivery Delay,62,13,0.2097,0.8721,0.7586,99673.91,0.9901,False
+Region,Central,App Experience,44,9,0.2045,0.8508,0.7637,67341.94,0.9901,False
+Product_Category,Grocery,Product Availability,63,13,0.2063,0.8583,0.7793,63253.51,0.9901,False
+Channel,Web,Packaging,77,16,0.2078,0.8643,0.7866,114764.14,0.9901,False
+Channel,Web,Product Availability,73,15,0.2055,0.8547,0.7962,87678.76,0.9901,False
+Region,South,Packaging,64,13,0.2031,0.8449,0.7987,64008.74,0.9901,False
+Channel,Web,Pricing,87,18,0.2069,0.8606,0.8027,131612.6,0.9901,False
+Product_Category,Beauty,Delivery Delay,60,12,0.2,0.8319,0.81,77102.08,0.9901,False
+Channel,Marketplace,Product Availability,94,19,0.2021,0.8407,0.8388,129646.79,0.9901,False
+Region,West,Product Quality,71,14,0.1972,0.8202,0.8393,76363.47,0.9901,False
+Region,North,Product Availability,57,11,0.193,0.8027,0.8398,66613.99,0.9901,False
+Channel,Marketplace,Pricing,85,17,0.2,0.8319,0.8412,91520.34,0.9901,False
+Product_Category,Electronics,Pricing,67,13,0.194,0.8071,0.8494,80145.96,0.9901,False
+Channel,Marketplace,Product Quality,86,17,0.1977,0.8222,0.8548,110711.66,0.9901,False
+Product_Category,Grocery,Refund Delay,58,11,0.1897,0.7889,0.8561,49837.46,0.9901,False
+Feedback_Source,Chat,Product Quality,73,14,0.1918,0.7977,0.8679,96846.46,0.9901,False
+Channel,App,Refund Delay,69,13,0.1884,0.7837,0.8774,73445.67,0.9901,False
+Feedback_Source,Chat,Delivery Delay,69,13,0.1884,0.7837,0.8774,97249.34,0.9901,False
+Product_Category,Beauty,Product Availability,60,11,0.1833,0.7626,0.8848,53162.02,0.9901,False
+Region,East,Refund Delay,65,12,0.1846,0.7679,0.8872,82056.59,0.9901,False
+Channel,Store,Delivery Delay,75,14,0.1867,0.7764,0.8923,97267.02,0.9901,False
+Feedback_Source,Social,Product Quality,56,10,0.1786,0.7428,0.8958,66839.84,0.9901,False
+Product_Category,Beauty,Pricing,53,9,0.1698,0.7063,0.9184,60521.58,0.9901,False
+Feedback_Source,Email,Delivery Delay,68,12,0.1765,0.734,0.9197,94494.77,0.9901,False
+Channel,Web,Customer Support,73,13,0.1781,0.7407,0.9207,64176.05,0.9901,False
+Region,West,Product Availability,59,10,0.1695,0.705,0.9281,62365.9,0.9901,False
+Region,West,Pricing,59,10,0.1695,0.705,0.9281,50663.7,0.9901,False
+Channel,Store,Product Availability,64,11,0.1719,0.7149,0.9282,58301.21,0.9901,False
+Product_Category,Beauty,Product Quality,54,9,0.1667,0.6932,0.9284,79149.87,0.9901,False
+Product_Category,Electronics,Refund Delay,54,9,0.1667,0.6932,0.9284,60016.75,0.9901,False
+Feedback_Source,Email,Refund Delay,60,10,0.1667,0.6932,0.9368,60485.48,0.9901,False
+Product_Category,Grocery,Delivery Delay,55,9,0.1636,0.6806,0.9374,79074.09,0.9901,False
+Feedback_Source,Survey,Packaging,45,7,0.1556,0.647,0.9403,43271.89,0.9901,False
+Region,East,Product Quality,66,11,0.1667,0.6932,0.9441,71959.28,0.9901,False
+Product_Category,Fashion,Product Availability,66,11,0.1667,0.6932,0.9441,77197.26,0.9901,False
+Product_Category,Home,Packaging,61,10,0.1639,0.6819,0.9445,78976.7,0.9901,False
+Feedback_Source,Review,App Experience,61,10,0.1639,0.6819,0.9445,83129.27,0.9901,False
+Channel,Web,Product Quality,69,11,0.1594,0.6631,0.9621,56859.78,0.9957,False
+Region,North,Pricing,64,10,0.1562,0.6499,0.963,76190.51,0.9957,False
+Feedback_Source,Social,Product Availability,61,9,0.1475,0.6137,0.9732,50203.64,0.9958,False
+Product_Category,Grocery,Packaging,57,8,0.1404,0.5838,0.9783,52229.33,0.9958,False
+Product_Category,Home,Product Quality,49,6,0.1224,0.5093,0.9875,25804.18,0.9958,False
+Feedback_Source,Survey,Product Availability,67,9,0.1343,0.5587,0.9893,66624.48,0.9958,False
+Feedback_Source,Chat,Pricing,86,9,0.1047,0.4353,0.9996,41168.37,0.9996,False

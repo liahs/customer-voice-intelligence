@@ -1,0 +1,15 @@
+experiment,k,nmf_recon_error,nmi_vs_issue,purity_vs_issue
+exp1_with_entities,4,38.6891,0.0022,0.1438
+exp1_with_entities,5,36.8167,0.0122,0.1708
+exp1_with_entities,6,35.0524,0.0282,0.1933
+exp1_with_entities,7,33.2143,0.016,0.1729
+exp1_with_entities,8,31.3826,0.0292,0.1904
+exp1_with_entities,9,29.4113,0.2081,0.3162
+exp1_with_entities,10,27.4109,0.3753,0.4425
+exp1_with_entities,11,25.1599,0.5442,0.5913
+exp1_with_entities,12,22.8433,0.6666,0.7
+exp2_theme_only,4,34.1029,0.6915,0.5154
+exp2_theme_only,5,29.4111,0.8074,0.6396
+exp2_theme_only,6,23.8121,0.8948,0.7638
+exp2_theme_only,7,16.4626,0.959,0.8871
+exp2_theme_only,8,,1.0,1.0

@@ -1,0 +1,10 @@
+step,vocab_size,avg_tokens_per_doc,example
+0 Raw text,53,20.75,The refund delay experience was late. I used the web channel for my beauty order and this affected my overall experience.
+1 Lower-case,52,20.75,the refund delay experience was late. i used the web channel for my beauty order and this affected my overall experience.
+2 Strip punctuation/digits,51,20.75,the refund delay experience was late  i used the web channel for my beauty order and this affected my overall experience 
+2b Join multi-word issue phrases,49,20.0,the refund_delay experience was late  i used the web channel for my beauty order and this affected my overall experience 
+3 Tokenise,49,20.0,the refund_delay experience was late i used the web channel for my beauty order and this affected my overall experience
+4 Remove English stop words (keep negations),42,11.0,refund_delay experience late used web channel beauty order affected overall experience
+5 Remove domain/template stop words,36,4.0,refund_delay late web beauty
+6 Light lemmatisation,36,4.0,refund_delay late web beauty
+7 Remove channel/category entity words,27,2.0,refund_delay late

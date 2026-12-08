@@ -1,0 +1,3 @@
+model,cv_roc_auc
+Repeat purchase ~ predicted sentiment + topic + resolution + revenue + orders + channel/region/category,0.6824
+Negative sentiment ~ resolution + revenue + orders + topic + channel/region/category/source,0.9024

@@ -1,0 +1,21 @@
+check,status,detail
+CP1 schema: expected columns present,PASS,missing=[] extra=[]
+CP2 row count > 0,PASS,rows=2400
+CP3 primary key Feedback_ID unique,PASS,duplicates=0
+CP4 no fully duplicated rows,PASS,duplicates=0
+CP5 no nulls in any column,PASS,{}
+CP8 format Feedback_ID ~ ^FB-\d{5}$,PASS,invalid=0
+CP8 format Customer_ID ~ ^C-\d{5}$,PASS,invalid=0
+CP6 domain Region,PASS,invalid=0 values=[]
+CP6 domain Channel,PASS,invalid=0 values=[]
+CP6 domain Product_Category,PASS,invalid=0 values=[]
+CP6 domain Issue_Category,PASS,invalid=0 values=[]
+"CP7 range Rating in [1, 5]",PASS,out_of_range=0
+CP6 domain Reference_Sentiment,PASS,invalid=0 values=[]
+"CP7 range Customer_Revenue_INR in [0, None]",PASS,out_of_range=0
+"CP7 range Order_Count in [1, None]",PASS,out_of_range=0
+"CP7 range Repeat_Purchase_Flag in [0, 1]",PASS,out_of_range=0
+"CP7 range Resolution_Time_Hours in [0, None]",PASS,out_of_range=0
+"CP7 range CSAT_Score in [1, 5]",PASS,out_of_range=0
+CP6 domain Feedback_Source,PASS,invalid=0 values=[]
+CP9 Feedback_Text non-empty,PASS,empty=0

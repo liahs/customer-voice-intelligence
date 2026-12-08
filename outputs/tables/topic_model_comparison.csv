@@ -1,0 +1,5 @@
+experiment,model,k,NMI_vs_issue,ARI_vs_issue,purity_vs_issue
+exp1_with_entities,NMF (TF-IDF),8,0.0292,0.0111,0.1904
+exp1_with_entities,LDA (counts),8,0.3663,0.2483,0.4204
+exp2_theme_only,NMF (TF-IDF),8,1.0,1.0,1.0
+exp2_theme_only,LDA (counts),8,0.9106,0.7702,0.7621

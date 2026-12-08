@@ -1,0 +1,2 @@
+scenario,records_affected,share_affected,negative_rate_now_model,negative_rate_scenario,expected_negatives_avoided,repeat_rate_now_model,repeat_rate_scenario,expected_additional_repeat_customers_records,revenue_at_risk_reduction_inr
+Cap resolution time at 12h,1030,0.4292,0.2405,0.0846,374.0992,0.5746,0.6165,100.5209,2403647.1836
