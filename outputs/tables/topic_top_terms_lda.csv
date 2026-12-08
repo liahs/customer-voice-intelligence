@@ -1,0 +1,9 @@
+topic,matched_issue,top_terms
+0,Pricing (100%),"price, customer_support, product_availability, package, delivery_delay, refund_delay"
+1,-,"price, customer_support, product_availability, package, delivery_delay, refund_delay"
+2,-,"customer_support, product_availability, package, delivery_delay, price, refund_delay"
+3,App Experience (100%),"app_experience, customer_support, product_availability, package, delivery_delay, price"
+4,Delivery Delay (52%),"delivery_delay, package, customer_support, product_availability, price, refund_delay"
+5,Product Availability (51%),"product_availability, customer_support, package, delivery_delay, price, refund_delay"
+6,Refund Delay (100%),"refund_delay, customer_support, product_availability, package, delivery_delay, price"
+7,Product Quality (100%),"product_quality, customer_support, product_availability, package, delivery_delay, price"

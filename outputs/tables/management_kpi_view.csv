@@ -1,0 +1,12 @@
+KPI,Value,Segment / Filter,Interpretation,Recommended Action
+Negative Sentiment Rate,24.0%,"All feedback (n=2,400)",1 in 4 records is negative; no region/channel/issue differs significantly,Track monthly; target < 15%
+Revenue at Risk,₹37.0 lakh,Revenue tied to negative feedback,24.5% of revenue in scope,Prioritise recovery of At-Risk Detractors
+Repeat Purchase Rate,57.5%,All feedback,Positive 72% vs Negative 28%,Use sentiment as early churn signal
+Average Resolution Time,11.3 h,All feedback,Negative cases avg 18.1h vs positive 9.1h,Introduce 12h resolution SLA
+% resolved within 12h,57.1%,SLA compliance (proposed),Negative rate 1%/6% inside SLA vs 48%/100% outside,Target ≥ 85%
+Average CSAT,3.46 / 5,All feedback,CSAT tracks rating almost perfectly (rho 0.97),Report CSAT alongside sentiment
+Low-CSAT Rate (≤2.5),25.3%,All feedback,Mirrors negative-sentiment rate,Trigger callback workflow
+Top Topic by Revenue at Risk,Customer Support,Topic model (NMF),Highest negative rate (28.7%) but not statistically different from other topics,"Watchlist, not top priority"
+At-Risk Detractor customers,130,K-Means segment,"97% negative, 25% repeat",Service-recovery outreach
+Satisfied Non-Returners,222,K-Means segment,Only 1% negative but 23% repeat,Re-engagement / loyalty offer
+Scenario: 12h SLA impact,24.1% → 8.5%,Model-based scenario,"~374 fewer negatives, ₹24.0 lakh less revenue at risk",Business case for SLA investment

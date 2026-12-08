@@ -1,0 +1,7 @@
+,Rating,CSAT_Score,Resolution_Time_Hours,Customer_Revenue_INR,Order_Count,Repeat_Purchase_Flag
+Rating,1.0,0.972,-0.465,-0.033,0.036,0.356
+CSAT_Score,0.972,1.0,-0.44,-0.037,0.039,0.347
+Resolution_Time_Hours,-0.465,-0.44,1.0,0.011,-0.009,-0.223
+Customer_Revenue_INR,-0.033,-0.037,0.011,1.0,0.012,-0.011
+Order_Count,0.036,0.039,-0.009,0.012,1.0,0.022
+Repeat_Purchase_Flag,0.356,0.347,-0.223,-0.011,0.022,1.0

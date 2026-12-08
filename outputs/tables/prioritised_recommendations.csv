@@ -1,0 +1,8 @@
+Priority,Action,Evidence,Expected KPI Impact,Impact,Confidence,Effort,Priority_Score
+1,Zero-tolerance queue for cases open > 24h (auto-escalate to supervisor),All 63 cases > 24h are negative (100%); repeat rate 24%,Removes the worst-outcome tail; protects ₹3.9 lakh,4,5,1,20.0
+2,Service-recovery outreach to At-Risk Detractors,"130 customers, 97% negative, repeat 25%, avg resolution 18.5h",Recover part of ₹10.3 lakh at risk; lift repeat rate in segment,4,4,2,8.0
+3,Introduce a 12-hour resolution SLA with escalation at 8h,Negative rate 6% at 6-12h vs 48% at 12-24h; resolution-time OR = 11.4 per SD; 43% of cases exceed 12h,Negative rate 24% → ~8%; revenue at risk −₹24.0 lakh,5,4,3,6.67
+4,Re-engagement campaign for Satisfied Non-Returners,222 customers with 1% negative but only 23% repeat - satisfaction is not converting,Each +10pp repeat in segment ≈ 22 more returning customers,3,4,2,6.0
+5,Deploy sentiment + resolution-time alerting in the CX dashboard (daily),Sentiment predicts repeat purchase (Positive OR 5.9 vs Negative); hold-out macro-F1 1.00 on in-domain text,Earlier detection; enables SLA monitoring and weekly KPI review,3,4,2,6.0
+6,Monitor (do not yet act on) Marketplace × Customer Support,"Highest cell negative rate 40% (n=72), but q=0.25 after FDR correction - not significant",Avoids spending on a possibly random pattern; revisit with more data,2,2,1,4.0
+7,"Upgrade text pipeline before using it on real, free-form feedback","Challenge set accuracy: lexicon 45%, +negation 64%, TF-IDF LR 50% (vs 100% in-domain)","Reliable sentiment on real comments (negation, sarcasm, Hinglish)",3,5,4,3.75

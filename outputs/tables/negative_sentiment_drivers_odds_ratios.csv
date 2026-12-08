@@ -1,0 +1,26 @@
+feature,coef,odds_ratio,or_ci_low,or_ci_high,ci_excludes_1
+Resolution_Time_Hours,2.4344,11.4085,9.6391,14.8663,True
+Product_Category_Electronics,0.3663,1.4424,0.9015,2.2688,False
+Product_Category_Home,0.3472,1.415,0.9256,2.2835,False
+Region_South,0.3166,1.3724,0.919,2.1473,False
+Topic_Pricing,-0.3034,0.7383,0.4277,1.2079,False
+Product_Category_Grocery,0.3022,1.3528,0.8821,1.9137,False
+Topic_Product Quality,-0.2849,0.7521,0.4383,1.313,False
+Topic_Customer Support,0.2318,1.2609,0.7329,2.1962,False
+Region_West,-0.2188,0.8035,0.4939,1.18,False
+Product_Category_Fashion,0.2138,1.2383,0.7966,1.9642,False
+Region_East,0.2063,1.2291,0.7448,1.841,False
+Channel_Marketplace,-0.2008,0.8181,0.5578,1.1672,False
+Channel_Web,-0.1736,0.8406,0.5481,1.2174,False
+Feedback_Source_Review,0.1371,1.147,0.7833,1.7214,False
+Feedback_Source_Social,0.1231,1.131,0.7807,1.6482,False
+Feedback_Source_Email,0.1212,1.1288,0.7699,1.6603,False
+Channel_Store,-0.1192,0.8877,0.6131,1.2656,False
+Topic_Refund Delay,0.0838,1.0874,0.6494,1.8041,False
+Topic_Packaging,0.0733,1.0761,0.6575,1.8838,False
+Feedback_Source_Survey,-0.055,0.9465,0.6475,1.4191,False
+Region_North,-0.0461,0.955,0.6039,1.5287,False
+Topic_Product Availability,-0.035,0.9656,0.5327,1.6374,False
+Customer_Revenue_INR,0.0209,1.0211,0.8909,1.1803,False
+Topic_Delivery Delay,-0.0157,0.9844,0.539,1.6688,False
+Order_Count,-0.0116,0.9885,0.8791,1.1249,False

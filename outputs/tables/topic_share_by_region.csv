@@ -1,0 +1,6 @@
+Region,App Experience,Customer Support,Delivery Delay,Packaging,Pricing,Product Availability,Product Quality,Refund Delay
+Central,0.0993,0.1377,0.1377,0.1151,0.1242,0.1558,0.0971,0.1332
+East,0.1267,0.1228,0.1248,0.0832,0.1465,0.1366,0.1307,0.1287
+North,0.1548,0.1183,0.1333,0.1011,0.1376,0.1226,0.1269,0.1054
+South,0.1336,0.1218,0.1159,0.1257,0.1395,0.1198,0.1159,0.1277
+West,0.1046,0.1255,0.1067,0.1402,0.1234,0.1234,0.1485,0.1276

@@ -1,0 +1,23 @@
+text,expected_sentiment,phenomenon
+The delivery was not good at all.,Negative,negation
+Refund was never late and support was helpful.,Positive,negation
+Packaging was not bad honestly.,Positive,negation
+The app is not easy to use.,Negative,negation
+Customer support wasn't helpful.,Negative,negation (contraction)
+Delivery was fast but the product arrived broken.,Negative,mixed (contrast)
+Price is high but quality is excellent.,Positive,mixed (contrast)
+"Great, another refund delay. Just what I needed.",Negative,sarcasm
+"Oh wonderful, the app crashed again.",Negative,sarcasm
+Absolutely terrible packaging.,Negative,intensifier
+Superb quality and lightning quick delivery!,Positive,unseen vocabulary
+The parcel turned up two days after the promised date.,Negative,implicit (no opinion word)
+Waited 40 minutes on chat and nobody replied.,Negative,implicit (no opinion word)
+Got my money back within a day.,Positive,implicit (no opinion word)
+It was fine I guess.,Neutral,unseen vocabulary
+Item was as described.,Neutral,implicit (no opinion word)
+Delivery bahut late tha.,Negative,code-mixed Hinglish
+Product ekdum mast hai.,Positive,code-mixed Hinglish
+Support team was v helpful thx,Positive,informal / abbreviation
+Pricing is okay compared to other sites.,Neutral,in-vocabulary control
+The refund delay experience was poor.,Negative,in-vocabulary control
+The packaging experience was excellent.,Positive,in-vocabulary control

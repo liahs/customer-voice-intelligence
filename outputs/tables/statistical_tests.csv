@@ -1,0 +1,17 @@
+test,statistic,dof,p_value,effect_size,effect_measure,significant_5pct
+Chi-square: sentiment vs Region,5.65111,8.0,0.68625,0.03431,Cramer's V,False
+Kruskal-Wallis: CSAT by Region,3.8768,4.0,0.42294,-5e-05,epsilon^2,False
+Chi-square: sentiment vs Channel,7.60596,6.0,0.26842,0.03981,Cramer's V,False
+Kruskal-Wallis: CSAT by Channel,0.84876,3.0,0.83777,-0.0009,epsilon^2,False
+Chi-square: sentiment vs Product_Category,4.67322,8.0,0.79186,0.0312,Cramer's V,False
+Kruskal-Wallis: CSAT by Product_Category,6.25167,4.0,0.18112,0.00094,epsilon^2,False
+Chi-square: sentiment vs Issue_Category,15.79687,14.0,0.32594,0.05737,Cramer's V,False
+Kruskal-Wallis: CSAT by Issue_Category,8.63764,7.0,0.27973,0.00068,epsilon^2,False
+Chi-square: sentiment vs Feedback_Source,4.41022,8.0,0.81835,0.03031,Cramer's V,False
+Kruskal-Wallis: CSAT by Feedback_Source,3.98297,4.0,0.40832,-1e-05,epsilon^2,False
+Spearman: Resolution_Time_Hours vs CSAT_Score,-0.43978,,0.0,-0.43978,rho,True
+Spearman: Rating vs CSAT_Score,0.97206,,0.0,0.97206,rho,True
+Spearman: Rating vs Repeat_Purchase_Flag,0.35588,,0.0,0.35588,rho,True
+Spearman: Resolution_Time_Hours vs Rating,-0.46499,,0.0,-0.46499,rho,True
+Spearman: CSAT_Score vs Repeat_Purchase_Flag,0.34664,,0.0,0.34664,rho,True
+Chi-square: repeat purchase vs negative sentiment,263.55944,1.0,0.0,-0.38454,diff in repeat rate (neg - non-neg),True

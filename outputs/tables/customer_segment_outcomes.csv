@@ -1,0 +1,5 @@
+Customer_Segment,feedback,customers,negative_rate,repeat_rate,avg_csat,avg_resolution_h,total_revenue,revenue_at_risk_inr,share_of_revenue_at_risk
+Mixed / Passive,1124,357,0.3612,0.5391,3.162,12.4079,7023453.35,2646037.42,0.7145
+At-Risk Detractors,170,130,0.9706,0.2529,1.6259,18.4812,1060592.84,1028261.17,0.2777
+Satisfied Non-Returners,367,222,0.0136,0.2289,3.7787,8.824,2286500.52,26445.37,0.0071
+Loyal Promoters,739,405,0.0014,0.8742,4.1831,9.0503,4754356.86,2371.05,0.0006
