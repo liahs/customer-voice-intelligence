@@ -32,13 +32,20 @@ def bh_fdr(p):
     return q
 
 
-def odds_ratio_table(X, y, names, n_boot=300):
-    """Logistic regression (near-unpenalised) on standardised numeric + dummy features, bootstrap CIs."""
+def odds_ratio_table(X, y, names, groups, n_boot=300):
+    """Logistic regression (near-unpenalised) on standardised numeric + dummy features, bootstrap CIs.
+
+    Cluster bootstrap: records are nested in customers (2,400 records, 1,114 customers), so each
+    resample draws customers with replacement and keeps all of their records together.
+    """
     model = LogisticRegression(C=1e4, max_iter=5000).fit(X, y)
     rng = np.random.default_rng(RANDOM_STATE)
+    codes, uniq = pd.factorize(groups)
+    rows_of = [np.flatnonzero(codes == g) for g in range(len(uniq))]
     boots = []
     for _ in range(n_boot):
-        idx = rng.integers(0, len(y), len(y))
+        picked = rng.integers(0, len(uniq), len(uniq))
+        idx = np.concatenate([rows_of[g] for g in picked])
         boots.append(LogisticRegression(C=1e4, max_iter=5000).fit(X[idx], y[idx]).coef_[0])
     boots = np.array(boots)
     t = pd.DataFrame({"feature": names, "coef": model.coef_[0], "odds_ratio": np.exp(model.coef_[0]),
@@ -69,7 +76,7 @@ def main():
     cats = ["predicted_sentiment", "Topic", "Channel", "Region", "Product_Category"]
     X, names = design(df, num, cats)
     y = df.Repeat_Purchase_Flag.values
-    _, orr = odds_ratio_table(X, y, names)
+    _, orr = odds_ratio_table(X, y, names, df.Customer_ID.values)
     auc = roc_auc_score(y, cross_val_predict(LogisticRegression(C=1e4, max_iter=5000), X, y, cv=cv, method="predict_proba")[:, 1])
     orr.to_csv(TABLES / "repeat_purchase_drivers_odds_ratios.csv", index=False)
     print(f"REPEAT PURCHASE model: 5-fold CV ROC-AUC = {auc:.3f}\n", orr.head(12).to_string(index=False))
@@ -79,7 +86,7 @@ def main():
     cats2 = ["Topic", "Channel", "Region", "Product_Category", "Feedback_Source"]
     X2, names2 = design(df, num2, cats2)
     y2 = df.Is_Negative.values
-    _, orn = odds_ratio_table(X2, y2, names2)
+    _, orn = odds_ratio_table(X2, y2, names2, df.Customer_ID.values)
     auc2 = roc_auc_score(y2, cross_val_predict(LogisticRegression(C=1e4, max_iter=5000), X2, y2, cv=cv, method="predict_proba")[:, 1])
     orn.to_csv(TABLES / "negative_sentiment_drivers_odds_ratios.csv", index=False)
     print(f"\nNEGATIVE SENTIMENT model: 5-fold CV ROC-AUC = {auc2:.3f}\n", orn.head(10).to_string(index=False))

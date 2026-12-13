@@ -179,25 +179,31 @@ def challenge_set():
     df = pd.read_csv(PROCESSED / "customer_voice_nlp.csv")
     ch = pd.read_csv(RAW / "sentiment_challenge_set.csv")
     ch["tokens"] = ch.text.map(lambda t: " ".join(preprocess(t)) or "empty")
-    pipe = make_pipeline(TfidfVectorizer(ngram_range=(1, 2), min_df=2, token_pattern=r"[a-z_]+"),
-                         LogisticRegression(max_iter=2000)).fit(df.tokens, df.Reference_Sentiment)
+    clfs = {"nb": MultinomialNB(), "lr": LogisticRegression(max_iter=2000), "svm": LinearSVC(C=1.0)}
+    for key, clf in clfs.items():
+        pipe = make_pipeline(TfidfVectorizer(ngram_range=(1, 2), min_df=2, token_pattern=r"[a-z_]+"),
+                             clf).fit(df.tokens, df.Reference_Sentiment)
+        ch[f"{key}_pred"] = pipe.predict(ch.tokens)
     ch["lexicon_pred"] = ch.tokens.map(lexicon_predict)
-    ch["lr_pred"] = pipe.predict(ch.tokens)
     ch["lexicon_neg_pred"] = ch.tokens.map(lexicon_predict_negation)
     ch["lexicon_neg_correct"] = ch.lexicon_neg_pred == ch.expected_sentiment
     ch["lexicon_correct"] = ch.lexicon_pred == ch.expected_sentiment
-    ch["lr_correct"] = ch.lr_pred == ch.expected_sentiment
+    for key in clfs:
+        ch[f"{key}_correct"] = ch[f"{key}_pred"] == ch.expected_sentiment
     ch.to_csv(TABLES / "sentiment_challenge_results.csv", index=False)
     summ = ch.groupby("phenomenon")[["lexicon_correct", "lr_correct"]].mean().round(2)
-    print("\nCHALLENGE SET (n=%d): lexicon acc=%.2f  lexicon+negation acc=%.2f  LR acc=%.2f" % (
-        len(ch), ch.lexicon_correct.mean(), ch.lexicon_neg_correct.mean(), ch.lr_correct.mean()))
-    print(ch[["text", "phenomenon", "expected_sentiment", "lexicon_pred", "lexicon_neg_pred", "lr_pred"]].to_string(index=False))
+    print("\nCHALLENGE SET (n=%d): lexicon acc=%.2f  lexicon+negation acc=%.2f  NB acc=%.2f  LR acc=%.2f  SVM acc=%.2f" % (
+        len(ch), ch.lexicon_correct.mean(), ch.lexicon_neg_correct.mean(), ch.nb_correct.mean(), ch.lr_correct.mean(),
+        ch.svm_correct.mean()))
+    print(ch[["text", "phenomenon", "expected_sentiment", "lexicon_pred", "lexicon_neg_pred", "nb_pred", "lr_pred",
+              "svm_pred"]].to_string(index=False))
     pd.DataFrame([{"model": "Challenge set: A. Lexicon", "accuracy": ch.lexicon_correct.mean(),
                    "macro_f1": f1_score(ch.expected_sentiment, ch.lexicon_pred, average="macro")},
                   {"model": "Challenge set: A2. Lexicon + negation", "accuracy": ch.lexicon_neg_correct.mean(),
                    "macro_f1": f1_score(ch.expected_sentiment, ch.lexicon_neg_pred, average="macro")},
-                  {"model": "Challenge set: C. TF-IDF + LR", "accuracy": ch.lr_correct.mean(),
-                   "macro_f1": f1_score(ch.expected_sentiment, ch.lr_pred, average="macro")}]).round(4) \
+                  *[{"model": f"Challenge set: {label}", "accuracy": ch[f"{key}_correct"].mean(),
+                     "macro_f1": f1_score(ch.expected_sentiment, ch[f"{key}_pred"], average="macro")}
+                    for key, label in [("nb", "B. TF-IDF + NB"), ("lr", "C. TF-IDF + LR"), ("svm", "D. TF-IDF + SVM")]]]).round(4) \
         .to_csv(TABLES / "sentiment_challenge_summary.csv", index=False)
 
 
