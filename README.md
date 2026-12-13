@@ -16,7 +16,7 @@ management dashboard. Built for the MSDS major project *MSDS-MAJOR-CVI-001* (ano
 |---|---|
 | **Resolution time is the strongest predictor of negative feedback.** Negative rate rises from 1% (≤ 6 h) to 48% (12–24 h) and 100% (> 24 h); odds ratio 11.4 per SD (95% CI 9.9–14.6). | [odds ratios](outputs/tables/negative_sentiment_drivers_odds_ratios.csv) |
 | **Segment "hotspots" are noise.** None of 152 segment × topic cells is significant after false-discovery-rate control (best q = 0.25). | [hotspot tests](outputs/tables/hotspots_segment_topic_fdr.csv) |
-| **Perfect sentiment scores mislead.** Every model reaches macro-F1 1.00 on held-out data, because one template word decides the label. On 22 hand-written realistic comments accuracy drops to 45–64%. | [challenge set](outputs/tables/sentiment_challenge_summary.csv) |
+| **Perfect sentiment scores mislead.** Every trained model reaches macro-F1 1.00 on held-out data, because one template word decides the label; the published VADER lexicon reaches only 0.47. On 22 hand-written realistic comments accuracy drops to 45–64%. | [challenge set](outputs/tables/sentiment_challenge_summary.csv) |
 | **Topics follow corpus construction.** The same data gives NMI 0.03 or 1.00 against issue labels depending only on whether channel and category words are kept. | [topic comparison](outputs/tables/topic_model_comparison.csv) |
 
 <p align="center">

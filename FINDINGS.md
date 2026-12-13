@@ -16,8 +16,9 @@ unless a path is given.
 3. **Region, channel, product, issue and source do NOT significantly differ** in sentiment or CSAT
    (all chi-square / Kruskal-Wallis p > 0.18; Cramér's V ≤ 0.06). Visible gaps (e.g. Customer Support 28.7%
    vs Product Availability 21.6% negative) are within random variation.
-4. **The text is templated.** Each comment contains one opinion word that maps 1:1 to the label, so in-domain
-   sentiment scores are 100%. On 22 realistic comments the same models score **45–64%**.
+4. **The text is templated.** Each comment contains one opinion word that maps 1:1 to the label, so trained models
+   score 100% in-domain, while the published VADER lexicon scores only 60% (majority class: 57%). On 22 realistic
+   comments all models score **45–64%**.
 5. **Revenue at risk = ₹37.0 lakh** (24.5% of in-scope revenue). A 12-hour SLA scenario cuts the modelled negative
    rate from **24% to ~8.5%** and revenue at risk by **~₹24 lakh** (associational estimate, not a causal one).
 
@@ -98,13 +99,18 @@ unless a path is given.
   | Model | Accuracy | Macro-F1 |
   |---|---|---|
   | Majority-class reference | 0.571 | 0.242 |
-  | Lexicon / Lexicon+negation | 1.000 | 1.000 |
+  | Hand-written lexicon / + negation | 1.000 | 1.000 |
+  | VADER (published lexicon), raw comments | 0.604 | 0.470 |
+  | VADER, cleaned tokens | 0.694 | 0.656 |
   | TF-IDF + NB / LR / Linear SVM | 1.000 | 1.000 (CV 1.000 ± 0.000) |
   | LR with opinion word masked | 0.571 | 0.242 |
 - Why 100%: each of the 19 opinion words maps to exactly one label (`opinion_word_label_determinism.csv`).
-  The masking test proves the model relies only on that word.
+  The masking test proves the model relies only on that word. The hand-written lexicon contains every polar
+  template word, so its 1.000 is by construction. The published VADER lexicon barely beats the majority class on
+  raw text: filler words ("affected", "beauty") carry polarity, five opinion words (fast, smooth, slow, late,
+  unhelpful) are unknown to it, and it rates "okay"/"acceptable" as positive.
 - **Out-of-distribution challenge set (22 realistic sentences):** lexicon 45%, lexicon + negation 64%,
-  TF-IDF NB / LR / SVM 50% each. NB and LR default to Positive on unseen words; the SVM defaults to
+  VADER 55% (all explicit negations right; sarcasm and Hinglish wrong), TF-IDF NB / LR / SVM 50% each. NB and LR default to Positive on unseen words; the SVM defaults to
   Negative (8 of the 11 unseen-word sentences), so the same 50% comes from different errors.
   Failures: sarcasm, implicit complaints ("parcel turned up two days late"), Hinglish, mixed opinions.
 - Evidence: `sentiment_model_comparison.csv`, `sentiment_challenge_results.csv`, chart 09, `outputs/models/lr_top_features.json`.

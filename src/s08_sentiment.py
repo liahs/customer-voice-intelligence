@@ -1,7 +1,8 @@
 """Activity 8 - Sentiment analysis: build, evaluate, stress-test.
 
 Approaches compared against Reference_Sentiment:
-  A. Lexicon baseline (general-purpose opinion word list, no training)
+  A. Lexicon baseline (hand-written 40-word opinion list, no training; covers the template's polar words)
+  A3. VADER (published lexicon, Hutto & Gilbert 2014), on raw comments and on cleaned tokens
   B. TF-IDF + Multinomial Naive Bayes
   C. TF-IDF + Logistic Regression (multinomial)
   D. TF-IDF + Linear SVM
@@ -25,12 +26,15 @@ from sklearn.model_selection import StratifiedKFold, cross_val_score, train_test
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.pipeline import make_pipeline
 from sklearn.svm import LinearSVC
+from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
 
 from config import CHARTS, MODELS, PROCESSED, RANDOM_STATE, TABLES, ensure_dirs
 
 LABELS = ["Negative", "Neutral", "Positive"]
 
-# General-purpose opinion lexicon (common English sentiment words; not fitted to this data).
+# Hand-written opinion lexicon (common English sentiment words). Note: written after seeing the data, it
+# contains every positive/negative template opinion word, so its in-domain score is 1.00 by construction.
+# VADER below is the independent, published comparison.
 POS_LEX = {"good", "great", "excellent", "amazing", "awesome", "fast", "quick", "easy", "smooth", "helpful",
            "satisfy", "satisfied", "happy", "love", "perfect", "nice", "friendly", "reliable", "best", "wonderful"}
 NEG_LEX = {"bad", "poor", "terrible", "awful", "slow", "late", "broken", "damaged", "confusing", "unhelpful",
@@ -41,6 +45,15 @@ def lexicon_predict(tokens: str) -> str:
     toks = tokens.split()
     score = sum(w in POS_LEX for w in toks) - sum(w in NEG_LEX for w in toks)
     return "Positive" if score > 0 else "Negative" if score < 0 else "Neutral"
+
+
+_VADER = SentimentIntensityAnalyzer()
+
+
+def vader_predict(text: str) -> str:
+    """VADER compound score with the authors' standard thresholds (>= 0.05 Positive, <= -0.05 Negative)."""
+    c = _VADER.polarity_scores(text)["compound"]
+    return "Positive" if c >= 0.05 else "Negative" if c <= -0.05 else "Neutral"
 
 
 NEG_CUES = {"not", "no", "never", "nor", "cannot", "wasn", "isn", "didn", "don", "doesn", "nothing", "nobody"}
@@ -87,6 +100,14 @@ def main():
     df["lexicon_sentiment"] = X.map(lexicon_predict)
 
     results.append(metrics_row("A2. Lexicon + negation scope", y_te, X_te.map(lexicon_predict_negation)))
+
+    # A3. VADER (published lexicon): raw comment text (its intended input) and cleaned tokens
+    p = df.loc[idx_te, "Feedback_Text"].map(vader_predict)
+    p.index = X_te.index
+    results.append(metrics_row("A3. VADER on raw comments", y_te, p))
+    reports["A3. VADER on raw comments"] = classification_report(y_te, p, labels=LABELS, output_dict=True, zero_division=0)
+    results.append(metrics_row("A3b. VADER on cleaned tokens", y_te, X_te.map(vader_predict)))
+    df["vader_sentiment"] = df.Feedback_Text.map(vader_predict)
 
     # Majority-class reference
     maj = pd.Series(y_tr.mode()[0], index=y_te.index)
@@ -185,10 +206,12 @@ def challenge_set():
                              clf).fit(df.tokens, df.Reference_Sentiment)
         ch[f"{key}_pred"] = pipe.predict(ch.tokens)
     ch["lexicon_pred"] = ch.tokens.map(lexicon_predict)
+    ch["vader_pred"] = ch.text.map(vader_predict)
+    ch["vader_tok_pred"] = ch.tokens.map(vader_predict)
     ch["lexicon_neg_pred"] = ch.tokens.map(lexicon_predict_negation)
     ch["lexicon_neg_correct"] = ch.lexicon_neg_pred == ch.expected_sentiment
     ch["lexicon_correct"] = ch.lexicon_pred == ch.expected_sentiment
-    for key in clfs:
+    for key in [*clfs, "vader", "vader_tok"]:
         ch[f"{key}_correct"] = ch[f"{key}_pred"] == ch.expected_sentiment
     ch.to_csv(TABLES / "sentiment_challenge_results.csv", index=False)
     summ = ch.groupby("phenomenon")[["lexicon_correct", "lr_correct"]].mean().round(2)
@@ -203,7 +226,8 @@ def challenge_set():
                    "macro_f1": f1_score(ch.expected_sentiment, ch.lexicon_neg_pred, average="macro")},
                   *[{"model": f"Challenge set: {label}", "accuracy": ch[f"{key}_correct"].mean(),
                      "macro_f1": f1_score(ch.expected_sentiment, ch[f"{key}_pred"], average="macro")}
-                    for key, label in [("nb", "B. TF-IDF + NB"), ("lr", "C. TF-IDF + LR"), ("svm", "D. TF-IDF + SVM")]]]).round(4) \
+                    for key, label in [("vader", "A3. VADER on raw comments"), ("vader_tok", "A3b. VADER on cleaned tokens"),
+                                       ("nb", "B. TF-IDF + NB"), ("lr", "C. TF-IDF + LR"), ("svm", "D. TF-IDF + SVM")]]]).round(4) \
         .to_csv(TABLES / "sentiment_challenge_summary.csv", index=False)
 
 

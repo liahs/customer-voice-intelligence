@@ -1,6 +1,8 @@
 model,accuracy,macro_f1,weighted_f1,cohen_kappa,cv5_macro_f1_mean,cv5_macro_f1_std
 A. Lexicon baseline,1.0,1.0,1.0,1.0,,
 A2. Lexicon + negation scope,1.0,1.0,1.0,1.0,,
+A3. VADER on raw comments,0.6042,0.4702,0.5844,0.3314,,
+A3b. VADER on cleaned tokens,0.6938,0.6558,0.7196,0.4966,,
 Majority-class reference,0.5708,0.2423,0.4149,0.0,,
 B. TF-IDF + Naive Bayes,1.0,1.0,1.0,1.0,1.0,0.0
 C. TF-IDF + Logistic Regression,1.0,1.0,1.0,1.0,1.0,0.0
