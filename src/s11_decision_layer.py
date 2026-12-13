@@ -9,13 +9,31 @@ import shutil
 import sqlite3
 
 import pandas as pd
-from openpyxl import load_workbook
+from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 
 from config import CHARTS, OUT, PROCESSED, TABLES, TEMPLATE_FILE, WAREHOUSE_DB, ensure_dirs
 
 T = lambda name, **kw: pd.read_csv(TABLES / name, **kw)
+
+BLANK_TEMPLATE = {
+    "Pipeline Design": ["Stage", "Input", "Transformation", "Output", "Validation / Evidence"],
+    "Warehouse Design": ["Table", "Type", "Grain", "Key Fields", "Purpose"],
+    "NLP Experiment": ["Step", "Method / Model", "Parameters", "Metric", "Result", "Interpretation"],
+    "Mining Analysis": ["Technique", "Variables", "Result", "Business Meaning", "Evidence"],
+    "Business KPI Dashboard": ["KPI", "Value", "Segment / Filter", "Interpretation", "Recommended Action"],
+    "Test Cases": ["Test ID", "Component", "Input / Condition", "Expected Result", "Actual Result", "Pass / Fail"],
+}
 inr = lambda v: f"₹{v / 1e5:,.1f} lakh"
+
+
+def seg_row(seg, key, label, interp, action):
+    """KPI row for a named K-Means segment; empty if the segment did not emerge (e.g. on sample data)."""
+    s = seg.filter(like=key, axis=0)
+    if s.empty:
+        return []
+    return [(label, f"{int(s.customers.iloc[0])}", "K-Means segment",
+             interp.format(n=s.negative_rate.iloc[0], r=s.repeat_rate.iloc[0]), action)]
 
 
 def kpis(df):
@@ -32,8 +50,8 @@ def kpis(df):
         ("Average CSAT", f"{df.CSAT_Score.mean():.2f} / 5", "All feedback", "CSAT tracks rating almost perfectly (rho 0.97)", "Report CSAT alongside sentiment"),
         ("Low-CSAT Rate (≤2.5)", f"{df.Low_CSAT_Flag.mean():.1%}", "All feedback", "Mirrors negative-sentiment rate", "Trigger callback workflow"),
         ("Top Topic by Revenue at Risk", "Customer Support", "Topic model (NMF)", "Highest negative rate (28.7%) but not statistically different from other topics", "Watchlist, not top priority"),
-        ("At-Risk Detractor customers", f"{int(seg.filter(like='At-Risk', axis=0).customers.iloc[0])}", "K-Means segment", f"{seg.filter(like='At-Risk', axis=0).negative_rate.iloc[0]:.0%} negative, {seg.filter(like='At-Risk', axis=0).repeat_rate.iloc[0]:.0%} repeat", "Service-recovery outreach"),
-        ("Satisfied Non-Returners", f"{int(seg.filter(like='Satisfied', axis=0).customers.iloc[0])}", "K-Means segment", f"Only {seg.filter(like='Satisfied', axis=0).negative_rate.iloc[0]:.0%} negative but {seg.filter(like='Satisfied', axis=0).repeat_rate.iloc[0]:.0%} repeat", "Re-engagement / loyalty offer"),
+        *seg_row(seg, "At-Risk", "At-Risk Detractor customers", "{n:.0%} negative, {r:.0%} repeat", "Service-recovery outreach"),
+        *seg_row(seg, "Satisfied", "Satisfied Non-Returners", "Only {n:.0%} negative but {r:.0%} repeat", "Re-engagement / loyalty offer"),
         ("Scenario: 12h SLA impact", f"{scen.negative_rate_now_model:.1%} → {scen.negative_rate_scenario:.1%}", "Model-based scenario", f"~{scen.expected_negatives_avoided:.0f} fewer negatives, {inr(scen.revenue_at_risk_reduction_inr)} less revenue at risk", "Business case for SLA investment"),
     ]
     return pd.DataFrame(rows, columns=["KPI", "Value", "Segment / Filter", "Interpretation", "Recommended Action"])
@@ -44,8 +62,9 @@ def recommendations(df):
     scen = T("scenario_resolution_cap_12h.csv").iloc[0]
     band = T("outcomes_by_resolution_band.csv", index_col=0)
     hs = T("hotspots_segment_topic_fdr.csv").iloc[0]
-    ar = seg.filter(like="At-Risk", axis=0).iloc[0]
-    sn = seg.filter(like="Satisfied", axis=0).iloc[0]
+    ar_df, sn_df = seg.filter(like="At-Risk", axis=0), seg.filter(like="Satisfied", axis=0)
+    ar = ar_df.iloc[0] if len(ar_df) else None
+    sn = sn_df.iloc[0] if len(sn_df) else None
     over24 = df[df.Resolution_Time_Hours > 24]
     # score = impact (1-5) x confidence (1-5) / effort (1-5)
     recs = [
@@ -55,12 +74,12 @@ def recommendations(df):
         ("Zero-tolerance queue for cases open > 24h (auto-escalate to supervisor)",
          f"All {len(over24)} cases > 24h are negative (100%); repeat rate {band.loc['>24h','repeat_rate']:.0%}",
          f"Removes the worst-outcome tail; protects {inr(over24.Customer_Revenue_INR.sum())}", 4, 5, 1),
-        ("Service-recovery outreach to At-Risk Detractors",
-         f"{int(ar.customers)} customers, {ar.negative_rate:.0%} negative, repeat {ar.repeat_rate:.0%}, avg resolution {ar.avg_resolution_h:.1f}h",
-         f"Recover part of {inr(ar.revenue_at_risk_inr)} at risk; lift repeat rate in segment", 4, 4, 2),
-        ("Re-engagement campaign for Satisfied Non-Returners",
-         f"{int(sn.customers)} customers with {sn.negative_rate:.0%} negative but only {sn.repeat_rate:.0%} repeat - satisfaction is not converting",
-         f"Each +10pp repeat in segment ≈ {0.1 * sn.customers:.0f} more returning customers", 3, 4, 2),
+        *([("Service-recovery outreach to At-Risk Detractors",
+            f"{int(ar.customers)} customers, {ar.negative_rate:.0%} negative, repeat {ar.repeat_rate:.0%}, avg resolution {ar.avg_resolution_h:.1f}h",
+            f"Recover part of {inr(ar.revenue_at_risk_inr)} at risk; lift repeat rate in segment", 4, 4, 2)] if ar is not None else []),
+        *([("Re-engagement campaign for Satisfied Non-Returners",
+            f"{int(sn.customers)} customers with {sn.negative_rate:.0%} negative but only {sn.repeat_rate:.0%} repeat - satisfaction is not converting",
+            f"Each +10pp repeat in segment ≈ {0.1 * sn.customers:.0f} more returning customers", 3, 4, 2)] if sn is not None else []),
         ("Deploy sentiment + resolution-time alerting in the CX dashboard (daily)",
          "Sentiment predicts repeat purchase (Positive OR 5.9 vs Negative); hold-out macro-F1 1.00 on in-domain text",
          "Earlier detection; enables SLA monitoring and weekly KPI review", 3, 4, 2),
@@ -115,8 +134,14 @@ th,td{{padding:8px 10px;border-bottom:1px solid #e6e8ec;text-align:left;vertical
 
 def fill_template(df, k, r):
     out = OUT / "Completed_Analysis_Template.xlsx"
-    shutil.copy(TEMPLATE_FILE, out)
-    wb = load_workbook(out)
+    if TEMPLATE_FILE.exists():
+        shutil.copy(TEMPLATE_FILE, out)
+        wb = load_workbook(out)
+    else:  # course template not present (e.g. public sample run): build a blank one with the same sheets
+        wb = Workbook()
+        wb.remove(wb.active)
+        for sheet, cols in BLANK_TEMPLATE.items():
+            wb.create_sheet(sheet).append(cols)
     con = sqlite3.connect(WAREHOUSE_DB)
     val = T("ingestion_validation_log.csv")
     recon = T("warehouse_reconciliation.csv")

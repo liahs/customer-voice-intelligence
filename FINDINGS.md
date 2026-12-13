@@ -9,9 +9,10 @@ unless a path is given.
 ## Headline story
 
 1. **Resolution time is the dominant driver of negative experience.** Negative rate: ≤6h **1%**, 6–12h **6%**,
-   12–24h **48%**, >24h **100%**. Odds ratio for negative sentiment = **11.4 per +1 SD (~6.1h)**, 95% CI 9.6–14.9.
+   12–24h **48%**, >24h **100%**. Odds ratio for negative sentiment = **11.4 per +1 SD (~6.1h)**, 95% CI 9.9–14.6
+   (bootstrap over customers).
 2. **Sentiment predicts repeat purchase.** Repeat rate: Positive **72%**, Neutral **51%**, Negative **28%**.
-   Positive vs Negative odds ratio = **5.9** (CI 4.5–7.9).
+   Positive vs Negative odds ratio = **5.9** (CI 4.6–7.6).
 3. **Region, channel, product, issue and source do NOT significantly differ** in sentiment or CSAT
    (all chi-square / Kruskal-Wallis p > 0.18; Cramér's V ≤ 0.06). Visible gaps (e.g. Customer Support 28.7%
    vs Product Availability 21.6% negative) are within random variation.
@@ -102,7 +103,9 @@ unless a path is given.
   | LR with opinion word masked | 0.571 | 0.242 |
 - Why 100%: each of the 19 opinion words maps to exactly one label (`opinion_word_label_determinism.csv`).
   The masking test proves the model relies only on that word.
-- **Out-of-distribution challenge set (22 realistic sentences):** lexicon 45%, lexicon + negation 64%, TF-IDF LR 50%.
+- **Out-of-distribution challenge set (22 realistic sentences):** lexicon 45%, lexicon + negation 64%,
+  TF-IDF NB / LR / SVM 50% each. NB and LR default to Positive on unseen words; the SVM defaults to
+  Negative (8 of the 11 unseen-word sentences), so the same 50% comes from different errors.
   Failures: sarcasm, implicit complaints ("parcel turned up two days late"), Hinglish, mixed opinions.
 - Evidence: `sentiment_model_comparison.csv`, `sentiment_challenge_results.csv`, chart 09, `outputs/models/lr_top_features.json`.
 
@@ -116,7 +119,9 @@ unless a path is given.
 ## Activity 10 — Integrated intelligence
 - Repeat-purchase model (CV ROC-AUC 0.68): only predicted sentiment is significant. Resolution time's effect on repeat
   purchase appears to run through sentiment (it isn't significant once sentiment is included).
-- Negative-sentiment model (CV ROC-AUC 0.90): resolution time is the only significant driver (OR 11.4).
+- Negative-sentiment model (CV ROC-AUC 0.90): resolution time is the only clear driver (OR 11.4,
+  CI 9.9–14.6). Home category's CI just excludes 1 (1.00–2.14): expected by chance among 25 coefficients, and the
+  χ² test for product category is null (p = 0.79). CIs use 300 bootstrap resamples of customers, not records.
 - **Hotspot testing:** 152 segment×topic cells, binomial test vs 24% baseline, Benjamini-Hochberg FDR.
   The top cell, Marketplace × Customer Support (40% negative, n=72, p=0.002), has **q = 0.25, so it is not significant**.
   0 cells survive FDR at 10%.

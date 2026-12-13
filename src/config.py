@@ -1,19 +1,45 @@
-"""Shared paths and constants for the Customer Voice Intelligence pipeline."""
+"""Shared paths and constants for the Customer Voice Intelligence pipeline.
+
+Two data modes, chosen automatically:
+  real   - the course dataset is present at data/raw/client_customer_voice.xlsx (kept local, never committed).
+           Results go to outputs/.
+  sample - no course dataset: a synthetic stand-in is generated into data/sample/ (src/make_sample_data.py).
+           Results go to outputs/sample/, so they never overwrite the real results.
+Force a mode with the environment variable CVI_DATA=real or CVI_DATA=sample.
+"""
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
-STAGING = ROOT / "data" / "staging"
-PROCESSED = ROOT / "data" / "processed"
-WAREHOUSE_DB = ROOT / "warehouse" / "cvi_warehouse.db"
-OUT = ROOT / "outputs"
+SAMPLE = ROOT / "data" / "sample"
+REAL_FILE = RAW / "client_customer_voice.xlsx"
+SAMPLE_FILE = SAMPLE / "sample_customer_voice.xlsx"
+
+DATA_MODE = os.environ.get("CVI_DATA", "real" if REAL_FILE.exists() else "sample").lower()
+if DATA_MODE not in ("real", "sample"):
+    raise SystemExit(f"CVI_DATA must be 'real' or 'sample', got {DATA_MODE!r}")
+if DATA_MODE == "real" and not REAL_FILE.exists():
+    raise SystemExit(f"CVI_DATA=real but {REAL_FILE} is missing")
+
+if DATA_MODE == "real":
+    RAW_FILE = REAL_FILE
+    STAGING = ROOT / "data" / "staging"
+    PROCESSED = ROOT / "data" / "processed"
+    WAREHOUSE_DB = ROOT / "warehouse" / "cvi_warehouse.db"
+    OUT = ROOT / "outputs"
+else:
+    RAW_FILE = SAMPLE_FILE
+    STAGING = SAMPLE / "staging"
+    PROCESSED = SAMPLE / "processed"
+    WAREHOUSE_DB = ROOT / "warehouse" / "cvi_warehouse_sample.db"
+    OUT = ROOT / "outputs" / "sample"
 CHARTS = OUT / "charts"
 TABLES = OUT / "tables"
 MODELS = OUT / "models"
 
-RAW_FILE = RAW / "client_customer_voice.xlsx"
 RAW_SHEET = "Customer Voice"
-TEMPLATE_FILE = RAW / "analysis_template.xlsx"
+TEMPLATE_FILE = RAW / "analysis_template.xlsx"  # course template; a blank equivalent is built if missing
 
 RANDOM_STATE = 42
 
