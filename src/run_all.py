@@ -9,11 +9,11 @@ STAGES = ["s02_ingest", "s03_clean_features", "s04_warehouse", "s05_eda", "s06_m
           "s08_sentiment", "s09_topics", "s10_integrated", "s12_validation", "s11_decision_layer"]
 
 if __name__ == "__main__":
-    from config import DATA_MODE, OUT, RAW_FILE
+    from config import DATA_MODE, OUT, RAW_FILE, ROOT
 
     if DATA_MODE == "sample" and not RAW_FILE.exists():
         runpy.run_module("make_sample_data", run_name="__main__")
-    print(f"DATA MODE: {DATA_MODE}  (input: {RAW_FILE.relative_to(RAW_FILE.parents[2])}, results: {OUT.relative_to(OUT.parents[1] if DATA_MODE == "sample" else OUT.parent)}/)")
+    print(f"DATA MODE: {DATA_MODE}  (input: {RAW_FILE.relative_to(ROOT)}, results: {OUT.relative_to(ROOT)}/)")
     t0 = time.time()
     for s in STAGES:
         print(f"\n{'=' * 20} {s} {'=' * 20}")

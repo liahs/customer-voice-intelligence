@@ -10,6 +10,8 @@ Force a mode with the environment variable CVI_DATA=real or CVI_DATA=sample.
 import os
 from pathlib import Path
 
+import pandas as pd
+
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 SAMPLE = ROOT / "data" / "sample"
@@ -42,6 +44,12 @@ RAW_SHEET = "Customer Voice"
 TEMPLATE_FILE = RAW / "analysis_template.xlsx"  # course template; a blank equivalent is built if missing
 
 RANDOM_STATE = 42
+CV_FOLDS = 5
+
+SENTIMENT_LABELS = ["Negative", "Neutral", "Positive"]
+# Resolution-time bands (hours): s03 cuts with them, later stages report in this order
+RESOLUTION_EDGES = [0, 6, 12, 24, float("inf")]
+RESOLUTION_BANDS = ["<=6h", "6-12h", "12-24h", ">24h"]
 
 # Expected schema: column -> (pandas kind, allowed values or (min, max) range)
 SCHEMA = {
@@ -64,6 +72,11 @@ SCHEMA = {
 }
 
 SEGMENTS = ["Region", "Channel", "Product_Category", "Issue_Category", "Feedback_Source"]
+
+
+def read_table(name, **kw):
+    """Read one of the pipeline's output tables from outputs/tables/ (or outputs/sample/tables/)."""
+    return pd.read_csv(TABLES / name, **kw)
 
 
 def ensure_dirs():

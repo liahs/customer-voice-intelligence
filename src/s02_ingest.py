@@ -28,7 +28,7 @@ def validate(df: pd.DataFrame) -> list[dict]:
     nulls = df.isna().sum()
     add("CP5 no nulls in any column", nulls.sum() == 0, json.dumps(nulls[nulls > 0].to_dict()))
 
-    for col, (kind, rule) in SCHEMA.items():
+    for col, (_kind, rule) in SCHEMA.items():
         if col not in df.columns or rule is None:
             continue
         s = df[col]

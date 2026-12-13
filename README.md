@@ -85,7 +85,7 @@ The [dashboard](outputs/dashboard.html) is a single HTML file: download it and o
 ## Repository layout
 
 ```
-src/                  pipeline scripts (s02–s12), run_all.py, make_sample_data.py, config.py
+src/                  pipeline scripts (s02–s12), run_all.py, make_sample_data.py, config.py, plotting.py
 data/raw/             sentiment_challenge_set.csv (original); course files go here locally, never committed
 outputs/tables/       aggregate result tables from the real data
 outputs/charts/       13 charts

@@ -79,7 +79,30 @@ GROUP BY c.channel_name, r.region_name;
 """
 
 
+# dimension table -> (source column, surrogate key, natural-key column, optional derived (column, mapping))
+DIMENSIONS = {
+    "dim_region": ("Region", "region_key", "region_name", None),
+    "dim_channel": ("Channel", "channel_key", "channel_name", ("channel_type", CHANNEL_TYPE)),
+    "dim_product": ("Product_Category", "product_key", "product_category", None),
+    "dim_issue": ("Issue_Category", "issue_key", "issue_category", ("issue_domain", ISSUE_DOMAIN)),
+    "dim_source": ("Feedback_Source", "source_key", "feedback_source", ("solicited", SOLICITED)),
+}
+
+# fact column -> processed-data column
+FACT_COLUMNS = {
+    "feedback_id": "Feedback_ID", "customer_key": "customer_key", "region_key": "region_key",
+    "channel_key": "channel_key", "product_key": "product_key", "issue_key": "issue_key",
+    "source_key": "source_key", "feedback_text": "Feedback_Text", "rating": "Rating",
+    "reference_sentiment": "Reference_Sentiment", "is_negative": "Is_Negative",
+    "sentiment_score": "Sentiment_Score", "customer_revenue_inr": "Customer_Revenue_INR",
+    "order_count": "Order_Count", "repeat_purchase_flag": "Repeat_Purchase_Flag",
+    "resolution_time_hours": "Resolution_Time_Hours", "csat_score": "CSAT_Score",
+    "low_csat_flag": "Low_CSAT_Flag",
+}
+
+
 def build_dim(values, key, name, extra=None):
+    """A dimension table: sorted natural values with surrogate keys 1..n, plus an optional derived column."""
     d = pd.DataFrame({name: sorted(values)})
     d.insert(0, key, range(1, len(d) + 1))
     if extra:
@@ -88,64 +111,65 @@ def build_dim(values, key, name, extra=None):
     return d
 
 
+def build_dimensions(df):
+    """The six dimension tables, keyed by table name (customer first, then DIMENSIONS)."""
+    cust = (df.groupby("Customer_ID")
+              .agg(feedback_count=("Feedback_ID", "count"), first_feedback_id=("Feedback_ID", "min"))
+              .reset_index().rename(columns={"Customer_ID": "customer_id"}))
+    cust.insert(0, "customer_key", range(1, len(cust) + 1))
+    dims = {"dim_customer": cust}
+    for table, (src, key, natural, extra) in DIMENSIONS.items():
+        dims[table] = build_dim(df[src].unique(), key, natural, extra)
+    return dims
+
+
+def build_fact(df, dims):
+    """One row per feedback record, with surrogate keys looked up from the dimensions."""
+    cust = dims["dim_customer"]
+    f = df.merge(cust[["customer_key", "customer_id"]], left_on="Customer_ID", right_on="customer_id")
+    for table, (src, key, natural, _) in DIMENSIONS.items():
+        f = f.merge(dims[table][[key, natural]], left_on=src, right_on=natural)
+    return pd.DataFrame({fact_col: f[src_col] for fact_col, src_col in FACT_COLUMNS.items()})
+
+
+def reconcile(df, con):
+    """Five checks that the warehouse holds exactly what the processed source holds."""
+    def q(sql):
+        return con.execute(sql).fetchone()[0]
+
+    recon = pd.DataFrame([
+        ("Fact row count = source rows", len(df), q("SELECT COUNT(*) FROM fact_feedback")),
+        ("Distinct customers", df.Customer_ID.nunique(), q("SELECT COUNT(*) FROM dim_customer")),
+        ("Sum revenue (INR)", round(df.Customer_Revenue_INR.sum(), 2),
+         round(q("SELECT SUM(customer_revenue_inr) FROM fact_feedback"), 2)),
+        ("Negative count", int(df.Is_Negative.sum()), q("SELECT SUM(is_negative) FROM fact_feedback")),
+        ("Orphan fact rows (no issue dim)", 0,
+         q("SELECT COUNT(*) FROM fact_feedback f LEFT JOIN dim_issue i USING(issue_key) WHERE i.issue_key IS NULL")),
+    ], columns=["check", "source", "warehouse"])
+    recon["status"] = (recon.source == recon.warehouse).map({True: "PASS", False: "FAIL"})
+    recon.to_csv(TABLES / "warehouse_reconciliation.csv", index=False)
+    print(recon.to_string(index=False))
+
+
 def main():
     ensure_dirs()
     df = pd.read_csv(PROCESSED / "customer_voice_clean.csv")
     con = sqlite3.connect(WAREHOUSE_DB)
     con.executescript(DDL)
 
-    cust = (df.groupby("Customer_ID").agg(feedback_count=("Feedback_ID", "count"), first_feedback_id=("Feedback_ID", "min"))
-              .reset_index().rename(columns={"Customer_ID": "customer_id"}))
-    cust.insert(0, "customer_key", range(1, len(cust) + 1))
-    dims = {
-        "dim_customer": cust,
-        "dim_region": build_dim(df.Region.unique(), "region_key", "region_name"),
-        "dim_channel": build_dim(df.Channel.unique(), "channel_key", "channel_name", ("channel_type", CHANNEL_TYPE)),
-        "dim_product": build_dim(df.Product_Category.unique(), "product_key", "product_category"),
-        "dim_issue": build_dim(df.Issue_Category.unique(), "issue_key", "issue_category", ("issue_domain", ISSUE_DOMAIN)),
-        "dim_source": build_dim(df.Feedback_Source.unique(), "source_key", "feedback_source", ("solicited", SOLICITED)),
-    }
-    for t, d in dims.items():
-        d.to_sql(t, con, if_exists="append", index=False)
-
-    # surrogate key lookups
-    f = df.merge(cust[["customer_key", "customer_id"]], left_on="Customer_ID", right_on="customer_id")
-    for t, (src, nat) in {"dim_region": ("Region", "region_name"), "dim_channel": ("Channel", "channel_name"),
-                          "dim_product": ("Product_Category", "product_category"),
-                          "dim_issue": ("Issue_Category", "issue_category"),
-                          "dim_source": ("Feedback_Source", "feedback_source")}.items():
-        d = dims[t]
-        f = f.merge(d[[d.columns[0], nat]], left_on=src, right_on=nat)
-
-    fact = pd.DataFrame({
-        "feedback_id": f.Feedback_ID, "customer_key": f.customer_key, "region_key": f.region_key,
-        "channel_key": f.channel_key, "product_key": f.product_key, "issue_key": f.issue_key,
-        "source_key": f.source_key, "feedback_text": f.Feedback_Text, "rating": f.Rating,
-        "reference_sentiment": f.Reference_Sentiment, "is_negative": f.Is_Negative,
-        "sentiment_score": f.Sentiment_Score, "customer_revenue_inr": f.Customer_Revenue_INR,
-        "order_count": f.Order_Count, "repeat_purchase_flag": f.Repeat_Purchase_Flag,
-        "resolution_time_hours": f.Resolution_Time_Hours, "csat_score": f.CSAT_Score,
-        "low_csat_flag": f.Low_CSAT_Flag,
-    })
-    fact.to_sql("fact_feedback", con, if_exists="append", index=False)
+    dims = build_dimensions(df)
+    for table, d in dims.items():
+        d.to_sql(table, con, if_exists="append", index=False)
+    build_fact(df, dims).to_sql("fact_feedback", con, if_exists="append", index=False)
     con.executescript(VIEWS)
     con.commit()
 
-    # --- Reconciliation checks: warehouse vs processed source ---------------------------
-    q = lambda s: con.execute(s).fetchone()[0]
-    recon = pd.DataFrame([
-        ("Fact row count = source rows", len(df), q("SELECT COUNT(*) FROM fact_feedback")),
-        ("Distinct customers", df.Customer_ID.nunique(), q("SELECT COUNT(*) FROM dim_customer")),
-        ("Sum revenue (INR)", round(df.Customer_Revenue_INR.sum(), 2), round(q("SELECT SUM(customer_revenue_inr) FROM fact_feedback"), 2)),
-        ("Negative count", int(df.Is_Negative.sum()), q("SELECT SUM(is_negative) FROM fact_feedback")),
-        ("Orphan fact rows (no issue dim)", 0, q("SELECT COUNT(*) FROM fact_feedback f LEFT JOIN dim_issue i USING(issue_key) WHERE i.issue_key IS NULL")),
-    ], columns=["check", "source", "warehouse"])
-    recon["status"] = (recon.source == recon.warehouse).map({True: "PASS", False: "FAIL"})
-    recon.to_csv(TABLES / "warehouse_reconciliation.csv", index=False)
-
-    print(recon.to_string(index=False))
-    print("\nTables:", [r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type IN ('table','view') ORDER BY type, name")])
-    print("\nv_kpi_by_issue:\n", pd.read_sql("SELECT * FROM v_kpi_by_issue ORDER BY negative_rate DESC", con).to_string(index=False))
+    reconcile(df, con)
+    tables = [r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type IN ('table','view') "
+                                        "ORDER BY type, name")]
+    print("\nTables:", tables)
+    kpi = pd.read_sql("SELECT * FROM v_kpi_by_issue ORDER BY negative_rate DESC", con)
+    print("\nv_kpi_by_issue:\n", kpi.to_string(index=False))
     con.close()
 
 
