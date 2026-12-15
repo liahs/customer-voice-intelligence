@@ -202,7 +202,7 @@ def plot_confusion(y_te, preds):
                 ax.text(j, i, cm[i, j], ha="center", va="center",
                         color="white" if cm[i, j] > cm.max() / 2 else "black")
         ax.set(title=name, xlabel="Predicted", ylabel="Reference")
-    fig.suptitle("Sentiment confusion matrices (20% hold-out, n=480)", fontweight="bold")
+    fig.suptitle(f"Sentiment confusion matrices ({TEST_SIZE:.0%} hold-out, n={len(y_te)})", fontweight="bold")
     save_chart(fig, "09_sentiment_confusion_matrices.png")
 
 
